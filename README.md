@@ -1,0 +1,7 @@
+## Reflexão — Consumo de API Pública, `useEffect` e Tratamento de Erros
+
+### Por que o `useEffect` é o local ideal para chamadas de API?
+O corpo principal de um componente React deve ser focado em calcular a interface a partir do estado e das *props* (renderização pura), sem disparar efeitos colaterais diretamente durante a renderização. O `useEffect` é o local adequado para buscar dados externos porque roda **após a renderização**, permitindo sincronizar o componente com serviços externos (como uma API HTTP) e atualizar o estado de forma controlada quando a resposta chega.
+
+### Como o `try/catch` e o `response.ok` nos ajudam a lidar com erros de rede e erros HTTP?
+A função `fetch` só rejeita a *Promise* (caindo diretamente no `catch`) em **falhas de rede** ou problemas que impedem a requisição de completar; em respostas HTTP com status de erro como `404` ou `500`, o `fetch` ainda resolve com um objeto de resposta. Verificar `if (!resposta.ok)` permite detectar falhas HTTP explicitamente e lançar um erro (`throw new Error(...)`), enquanto o bloco `try/catch` centraliza o tratamento tanto de erros HTTP quanto de falhas de rede, evitando que a aplicação quebre e permitindo exibir feedbacks claros ao usuário.
